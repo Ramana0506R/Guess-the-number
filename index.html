@@ -1,0 +1,59 @@
+<html>
+    <head>
+        <title>Guess the Number</title>
+    </head>
+    <body style="background-color: aqua;">
+        <center>
+            <h1>Guess the Number from 1 to 10</h1>
+            <input id="guessnumber" type="number" min="1" max="10">
+            <button onclick="check()">Check</button>
+            <p id="result">You Are Guessed Number is Wrong! / Right Start Now</p>
+            <p id="score">Score:10</p>
+        </center>
+    </body>
+</html>
+
+<style>
+ #guessnumber{
+    width: 300px;
+    height: 40px;
+    border-radius: 10px;
+    text-align: center;
+ }
+ #result{
+    font-size: 20px;
+    color: red;
+ }
+ #score{
+    font-size: 20px;
+    color: blue;
+ }
+
+
+</style>
+
+
+
+<script>
+ // select a input and result
+ var gno=document.getElementById("guessnumber")
+ var result=document.getElementById("result")
+ var score=document.getElementById("score")
+ var randomNumber=Math.floor(Math.random()*10)+1
+ var tscore=10
+
+ function check(){
+    var enterno=gno.value
+  if(enterno==randomNumber)
+    {
+       result.textContent="Right"
+       alert("You Won")
+    }
+  else
+    {
+        tscore=tscore-1
+        score.textContent="Score:"+tscore
+        result.textContent="Wrong"
+    }  
+}
+</script>
